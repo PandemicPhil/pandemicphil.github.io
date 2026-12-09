@@ -3,8 +3,9 @@
   HURDLE JUMP download page - what the QR code opens.
   Hosted free on GitHub Pages (repository pandemicphil.github.io) with privacy-policy.html: https://pandemicphil.github.io/
   Everything in this site/ folder (except the QR images) is what goes in that repository.
-  When the game is live, paste the store links into APP_STORE_URL / PLAY_STORE_URL below - the buttons
-  switch from "Coming soon" to "Download" by themselves. The QR code never needs reprinting.
+  When the game is live, set LIVE = true in links.js - the buttons switch from "Coming soon" to the
+  store links by themselves (and get/ starts sending phones straight to their store). The QR code never
+  needs reprinting.
 -->
 <html lang="en">
 <head>
@@ -128,10 +129,9 @@
     &copy; 2026 Philip Casper
   </footer>
 </main>
+<script src="links.js"></script>
 <script>
-  // Paste the store links here once the game is live ("" = not out yet: the button says COMING SOON).
-  const APP_STORE_URL = "";
-  const PLAY_STORE_URL = "";
+  // The store links live in links.js (shared with get/, the link for social posts).
   // Optional: a web version to play right away (e.g. the itch.io page). "" hides the button.
   const WEB_URL = "";
   // Social pages (full links, e.g. "https://x.com/yourname"). "" hides that button.
@@ -167,15 +167,14 @@
   }
 
   // Highlight the button for the phone that scanned the code.
-  const ua = navigator.userAgent || "";
-  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const android = /Android/i.test(ua);
+  const ios = deviceStore() === "ios";
+  const android = deviceStore() === "android";
   if (ios) document.getElementById("apple").classList.add("mine");
   if (android) document.getElementById("android").classList.add("mine");
 
   const note = document.getElementById("note");
   if (!APP_STORE_URL && !PLAY_STORE_URL) {
-    note.textContent = "Coming soon to iPhone and Android - check back soon!";
+    note.textContent = "Coming " + LAUNCH_DATE + " to iPhone and Android - check back soon!";
   } else if (ios || android) {
     note.textContent = "Your phone's store is highlighted.";
   }

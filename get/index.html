@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  pandemicphil.github.io/get - the ONE link for social posts and bios.
+  Once the game is live (LIVE = true in ../links.js): iPhones/iPads go straight to the App Store,
+  Android phones straight to Google Play. Computers, other devices and everyone before launch land on
+  the main download page (both buttons / "coming soon").
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Hurdle Jump</title>
+<meta name="description" content="Hurdle Jump - jump, roll and race your friends. Get it on iPhone and Android.">
+<meta property="og:title" content="Hurdle Jump">
+<meta property="og:description" content="Jump. Roll. Win. Get Hurdle Jump on iPhone and Android.">
+<meta property="og:image" content="https://pandemicphil.github.io/hurdle-jump-icon.png">
+<meta property="og:url" content="https://pandemicphil.github.io/get/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../hurdle-jump-icon.png">
+<noscript><meta http-equiv="refresh" content="0; url=../"></noscript>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #0c1430; color: #bfe3ff; font-family: Arial, sans-serif; text-align: center; }
+  a { color: #ffd23a; }
+</style>
+</head>
+<body>
+<p id="msg">Opening Hurdle Jump... <a href="../">tap here if nothing happens</a></p>
+<script src="../links.js"></script>
+<script>
+  const store = deviceStore();
+  const url = (store === "ios" && APP_STORE_URL) || (store === "android" && PLAY_STORE_URL) || "../";
+  if (url !== "../") {
+    document.getElementById("msg").innerHTML = 'Opening ' + (store === "ios" ? "the App Store" : "Google Play") +
+      '... <a href="' + url + '">tap here if nothing happens</a>';
+  }
+  location.replace(url);
+</script>
+</body>
+</html>
