@@ -1,7 +1,7 @@
 // Store links for the whole site: index.html (the download page) and get/ (the one link for social posts,
 // which sends each phone straight to its store). LAUNCH DAY: set LIVE = true and upload this file -
 // nothing else changes.
-const LIVE = false;
+const LIVE = true;
 const APP_STORE_URL = LIVE ? "https://apps.apple.com/app/id6840634734" : "";
 const PLAY_STORE_URL = LIVE ? "https://play.google.com/store/apps/details?id=com.gamesmadebyphil.hurdlejump" : "";
 const LAUNCH_DATE = "December 15";
